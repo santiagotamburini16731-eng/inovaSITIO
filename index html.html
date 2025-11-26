@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ferretería INOVA</title>
+  <link rel="stylesheet" href="inova css.css" />
+</head>
+<body>
+
+  <header>
+    <img src="ferreteria inova.jpg" alt="Logo INOVA" class="logo" />
+    <h1>Ferretería INOVA</h1>
+    <p>Innovamos para vos — Todos los productos a la vista</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#login">Iniciar sesión</a></li>
+      <li><a href="#register">Registrarse</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section id="productos">
+      <h2>Productos destacados</h2>
+      <div class="productos-grid">
+        <div class="producto">
+          <img src="martillo de forja.webp" alt="Martillo" />
+          <p>Martillo de acero forjado</p>
+        </div>
+        <div class="producto">
+          <img src="llave inglesa 12 pulgadas.webp" alt="Llave inglesa" />
+          <p>Llave inglesa 12”</p>
+        <div class="producto">
+          <img src="pintura inova.jpg" alt="Pintura" />
+          <p>Pintura sintética 1L</p>
+        </div>
+        <div class="producto">
+          <img src="tornillos.webp" alt="Tornillos" />
+          <p>Tornillos varios (x100)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ubicacion" class="form-section">
+      <h2>Ubicación</h2>
+      <p>Los Cipreses, Q8322 Cutral Co, Neuquén</p>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3103.2172023743747!2d-69.22144842469362!3d-38.94186607171455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x960c6920d42a263f%3A0x971dc90f8a932fe!2sFerreteria%20Inova!5e0!3m2!1ses!2sar!4v1751478286544!5m2!1ses!2sar" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <section id="contacto" class="form-section">
+      <h2>Contacto</h2>
+      <p><strong>Teléfono/WhatsApp:</strong> <a href="https://wa.me/5492995867756" target="_blank">+54 9 2995 86-7756</a></p>
+      <p><strong>Correo:</strong> <a href="mailto:Inovaferre@gmail.com">Inovaferre@gmail.com</a></p>
+      <ul>
+        <li>Lunes a sábados: 8:30 a 20:30</li>
+        <li>Domingos: 9:30 a 13:00</li>
+      </ul>
+      <a class="boton-wsp" href="https://wa.me/5492995867756" target="_blank">Enviar mensaje por WhatsApp</a>
+    </section>
+
+    <section id="login" class="form-section">
+      <h2>Iniciar sesión</h2>
+      <form id="loginForm">
+        <label for="usuarioLogin">Usuario:</label>
+        <input type="text" id="usuarioLogin" required />
+        <label for="claveLogin">Contraseña:</label>
+        <input type="password" id="claveLogin" required />
+        <button type="submit">Entrar</button>
+      </form>
+      <button id="cerrarSesion">Cerrar sesión</button>
+    </section>
+
+    <section id="register" class="form-section">
+      <h2>Registrarse</h2>
+      <form id="registerForm">
+        <label for="usuarioNuevo">Nuevo usuario:</label>
+        <input type="text" id="usuarioNuevo" required />
+        <label for="claveNueva">Nueva contraseña:</label>
+        <input type="password" id="claveNueva" required />
+        <button type="submit">Registrarse</button>
+      </form>
+    </section>
+
+    <section id="preguntas" class="form-section" style="display:none;">
+      <h2>Consultas</h2>
+      <form id="formPregunta">
+        <textarea id="preguntaTexto" placeholder="Escribí tu pregunta aquí..." required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+      <div id="listaPreguntas">
+        <h3>Preguntas realizadas:</h3>
+        <ul id="preguntasRealizadas"></ul>
+      </div>
+    </section>
+
+    <section class="imagen-local">
+      <img src="img/local-inova.jpg" alt="Frente de Ferretería INOVA" />
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Ferretería INOVA — Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    let usuarioLogueado = false;
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const usuario = document.getElementById("usuarioLogin").value.trim();
+      const clave = document.getElementById("claveLogin").value.trim();
+      if (usuario === "admin" && clave === "1234") {
+        usuarioLogueado = true;
+        document.getElementById("preguntas").style.display = "block";
+        document.getElementById("cerrarSesion").style.display = "inline";
+        alert("Inicio de sesión exitoso");
+      } else {
+        alert("Usuario o contraseña incorrectos");
+      }
+    });
+
+    document.getElementById("cerrarSesion").addEventListener("click", function() {
+      usuarioLogueado = false;
+      document.getElementById("preguntas").style.display = "none";
+      this.style.display = "none";
+      alert("Sesión cerrada");
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Registro exitoso. Iniciá sesión como 'admin' con clave '1234'.");
+    });
+
+    document.getElementById("formPregunta").addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (!usuarioLogueado) {
+        alert("Iniciá sesión para enviar preguntas.");
+        return;
+      }
+      const texto = document.getElementById("preguntaTexto").value.trim();
+      if (texto !== "") {
+        const lista = document.getElementById("preguntasRealizadas");
+        const item = document.createElement("li");
+        item.innerHTML = `
+          <p><strong>Pregunta:</strong> ${texto}</p>
+          <div class="respuesta-form">
+            <input type="text" placeholder="Responder..." class="respuesta-input">
+            <button class="btn-responder">Responder</button>
+          </div>
+          <p class="respuesta-texto" style="display:none;"><strong>Respuesta:</strong> <span></span></p>
+        `;
+        lista.appendChild(item);
+        document.getElementById("preguntaTexto").value = "";
+        alert("Pregunta enviada. ¡Gracias!");
+      }
+    });
+
+    document.addEventListener("click", function(e) {
+      if (e.target && e.target.classList.contains("btn-responder")) {
+        const li = e.target.closest("li");
+        const input = li.querySelector(".respuesta-input");
+        const respuesta = input.value.trim();
+        if (respuesta !== "") {
+          li.querySelector(".respuesta-texto span").textContent = respuesta;
+          li.querySelector(".respuesta-texto").style.display = "block";
+          li.querySelector(".respuesta-form").style.display = "none";
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
